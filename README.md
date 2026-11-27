@@ -1,17 +1,44 @@
-# gathertogether
+# GatherTogether
 
-A new Flutter project.
+GatherTogether helps groups choose a fair public-transport meeting point. It
+uses no hard-coded city data.
 
-## Getting Started
+## Supabase setup
 
-This project is a starting point for a Flutter application.
+Enable anonymous sign-ins in Supabase Authentication, then run
+`supabase/migrations/20261126220000_groups_meetings.sql` in the Supabase SQL
+Editor. The migration creates groups, meetings, membership policies, secure
+invitation functions, participant realtime, and the 24-hour participant cleanup.
 
-A few resources to get you started if this is your first Flutter project:
+Run the app from PowerShell with the project URL and public Publishable Key:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```powershell
+flutter run `
+  --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co `
+  --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLIC_PUBLISHABLE_KEY
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Never use a Supabase `service_role` key in the app.
+
+## Current features
+
+- Choose a starting point with the global OpenStreetMap map, device location,
+  or address search.
+- Create groups, join with a copied invitation link, and create timed meetings
+  with departure or arrival mode.
+- Invite members to a meeting using a QR code or `gathertogether://` link.
+- Join a meeting by choosing a starting point; participant locations update
+  live through Supabase Realtime and expire after 24 hours.
+
+Public Nominatim searches are user-triggered, rate-limited, and cached in
+memory. Search queries are sent to OpenStreetMap; do not enter private or
+sensitive addresses. Public tile and geocoding endpoints are intended for
+low-volume use.
+
+## Test
+
+```powershell
+flutter pub get
+flutter analyze
+flutter test
+```
